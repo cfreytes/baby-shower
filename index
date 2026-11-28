@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Shower · Francisca & Antonia · Lista de regalos</title>
+<meta name="description" content="Elegí un regalo para Francisca y Antonia y anotá tu nombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF6F0;
+    --paper-deep: #F3EADF;
+    --ink: #4A3426;
+    --ink-soft: #8C735F;
+    --line: #DCCDBE;
+    --frame: #C2AE99;
+    --blush: #E8C7BE;
+    --sage: #BCCAB3;
+    --sand: #E0CDB3;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+    --serif: "Lora", Georgia, "Times New Roman", serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+
+  html, body { margin: 0; }
+  body {
+    background-color: var(--paper-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--paper);
+    padding: 0 22px 40px;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--frame);
+    pointer-events: none;
+  }
+  @media (min-width: 600px) {
+    .card { margin: 32px auto; min-height: auto; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(74, 52, 38, .35); }
+  }
+
+  /* Garland: one flag per gift, filled when someone reserves it */
+  .garland { display: block; width: calc(100% + 44px); margin: 0 -22px; height: auto; }
+  .garland .rope { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; }
+  .garland .flag { stroke: var(--ink-soft); stroke-width: .8; transform-box: fill-box; transform-origin: 50% 0; }
+  .garland .flag.empty { fill: var(--paper); stroke: var(--line); stroke-dasharray: 2 2; }
+  .garland .flag.pop { animation: pop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes pop { from { transform: scale(.2) rotate(-18deg); } to { transform: scale(1) rotate(0); } }
+
+  .hero { text-align: center; padding-bottom: 8px; position: relative; }
+  .hero .shower { font-family: var(--script); font-size: 34px; line-height: 1; margin: 4px 0 0; }
+  .hero h1 {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(46px, 13vw, 66px);
+    line-height: 1.05;
+    margin: 2px 0 14px;
+  }
+  .hero .lede { max-width: 30ch; margin: 0 auto 10px; }
+  .hero .count { color: var(--ink-soft); font-style: italic; font-size: 15px; margin: 0; min-height: 1.6em; }
+
+  .section { margin-top: 30px; }
+  .section h2 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 21px;
+    margin: 0 0 6px;
+    padding-left: 4px;
+  }
+  .section h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 2px;
+    margin-top: 4px;
+    background: var(--swatch, var(--blush));
+    border-radius: 2px;
+  }
+  .section:nth-of-type(2n) h2 { --swatch: var(--sage); }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 4px;
+    border-bottom: 1px dotted var(--line);
+    min-height: 58px;
+  }
+  .item:last-child { border-bottom: 0; }
+  .item .name { flex: 1; line-height: 1.4; }
+  .item.taken .name { color: var(--ink-soft); }
+
+  .pick {
+    flex: none;
+    font: 500 14px/1 var(--serif);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--frame);
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+  }
+  .pick:hover { background: var(--paper-deep); border-color: var(--ink-soft); }
+
+  .by { flex: none; text-align: right; line-height: 1; color: var(--ink); }
+  .by small { display: block; font-size: 12px; font-style: italic; color: var(--ink-soft); margin-bottom: 2px; }
+  .by .who { font-family: var(--script); font-size: 27px; }
+  .by.anon .who { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-soft); }
+
+  .status { text-align: center; color: var(--ink-soft); font-style: italic; margin: 34px 0; }
+  .status button { margin-top: 10px; }
+
+  .event {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 15px;
+  }
+  .event p { margin: 2px 0; }
+  .event .rsvp {
+    margin-top: 14px;
+    display: inline-block;
+    border: 1px solid var(--frame);
+    padding: 10px 18px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .event .rsvp:hover { background: var(--paper-deep); border-color: var(--ink-soft); }
+  .event .nofaltes { font-family: var(--script); font-size: 28px; margin-top: 12px; }
+
+  /* Reservation sheet */
+  dialog {
+    border: 0;
+    padding: 0;
+    width: min(460px, calc(100% - 24px));
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 60px -20px rgba(74, 52, 38, .45);
+  }
+  dialog::backdrop { background: rgba(74, 52, 38, .32); }
+  dialog form { margin: 14px; padding: 22px 20px 20px; border: 1px solid var(--frame); }
+  .sheet-gift { font-family: var(--script); font-size: 34px; line-height: 1.15; margin: 0 0 16px; text-align: center; }
+  label { display: block; font-size: 15px; font-style: italic; color: var(--ink-soft); margin-bottom: 6px; }
+  input[type="text"] {
+    width: 100%;
+    font: 400 18px var(--serif);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--frame);
+    padding: 12px 14px;
+    border-radius: 0;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--ink-soft); outline-offset: 1px; }
+  .err { color: #9A4A3A; font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+  .btn { font: 500 15px/1 var(--serif); padding: 12px 18px; cursor: pointer; border: 1px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid[disabled] { opacity: .6; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--frame); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 18px;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  :focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .garland .flag.pop { animation: none; }
+    .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="hero">
+    <svg class="garland" id="garland" viewBox="0 0 600 96" role="img" aria-label="Banderines: uno por cada regalo"></svg>
+    <p class="shower">¡Baby Shower!</p>
+    <h1>Francisca &amp; Antonia</h1>
+    <p class="lede">Elegí un regalo de la lista y anotá tu nombre, así nadie lo repite. Tu nombre solo lo ven las organizadoras.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+  </header>
+
+  <div id="list" aria-live="polite">
+    <p class="status">Cargando la lista…</p>
+  </div>
+
+  <footer class="event">
+    <p>Viernes 11 de diciembre, 18:30 horas</p>
+    <p>Gregorio Vélez 4280, Cerro de las Rosas</p>
+    <p><a class="rsvp" href="https://tally.so/r/PRzqgV" target="_blank" rel="noopener">Confirmá tu asistencia hasta el 05/12</a></p>
+    <p class="nofaltes">¡No faltes!</p>
+  </footer>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetGift">
+  <form id="form" novalidate>
+    <p class="sheet-gift" id="sheetGift"></p>
+    <label for="who">¿Quién lo regala? Solo lo ven las organizadoras.</label>
+    <input type="text" id="who" maxlength="40" autocomplete="name" placeholder="Tu nombre" required>
+    <p class="err" id="err" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+      <button type="submit" class="btn solid" id="confirm">Reservar regalo</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Pegá acá la URL del Apps Script (termina en /exec).
+   Mientras esté vacía, la página funciona en modo prueba y no guarda nada. */
+const API_URL = "https://script.google.com/macros/s/AKfycbyCuIdCMF9VEXcaetDBCa6wTKdg_g-U1cmxG3JUckjX04AJaiLmVzyG4KabIuTe6fM5QQ/exec";
+
+const DEMO = { ok: true, sections: [
+  { title: "Para ahora", items: [
+    "Practicuna colecho", "Colchón cuna", "Sábanas cuna", "Mochila maternal",
+    "Fular o mochila portabebé", "Almohada doble de lactancia", "Toallas para bebé",
+    "Cambiador antivuelcos", "Monitor o camarita para verlas cuando están durmiendo",
+    "Alfombra antigolpes o manta didáctica",
+    "Libritos de juguete / pelota Montessori / juguetes didácticos",
+    "Sonajero / juguetitos de mano", "Libros Hola Mundo", "Bolsillero organizador cuna"
+  ].map((name, i) => ({ row: 4 + i, name, taken: false, by: "" }))
+   .concat([
+    { row: 18, name: "Esterilizador", taken: true, by: "" },
+    { row: 19, name: "Mamadera", taken: true, by: "" }
+  ])},
+  { title: "Para más adelante", items: [
+    { row: 24, name: "Butacas para el auto", taken: false, by: "" },
+    { row: 25, name: "Sillas de comer", taken: false, by: "" },
+    { row: 26, name: "Gimnasio", taken: false, by: "" }
+  ]}
+]};
+
+const $ = (id) => document.getElementById(id);
+const list = $("list"), sheet = $("sheet"), form = $("form"), who = $("who"),
+      err = $("err"), confirmBtn = $("confirm"), toast = $("toast");
+let state = null, current = null, popRow = null;
+
+const FLAG_COLORS = ["var(--blush)", "var(--sage)", "var(--sand)"];
+
+function allItems() {
+  return state ? state.sections.flatMap(s => s.items) : [];
+}
+
+function drawGarland() {
+  const svg = $("garland");
+  const items = allItems();
+  const n = Math.max(items.length, 1);
+  const W = 600, x0 = 18, x1 = 582, y0 = 10, sag = 34;
+  const ns = "http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+
+  const rope = document.createElementNS(ns, "path");
+  rope.setAttribute("class", "rope");
+  rope.setAttribute("d", `M${x0},${y0} Q${W / 2},${y0 + sag * 2} ${x1},${y0}`);
+  svg.appendChild(rope);
+
+  const fw = Math.min(26, ((x1 - x0) / n) * 0.82);
+  const fh = fw * 1.35;
+  items.forEach((it, i) => {
+    const t = (i + 0.5) / n;
+    const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (W / 2) + t * t * x1;
+    const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0;
+    const flag = document.createElementNS(ns, "path");
+    flag.setAttribute("d", `M${x - fw / 2},${y} L${x + fw / 2},${y} L${x},${y + fh} Z`);
+    if (it.taken) {
+      flag.setAttribute("class", "flag" + (it.row === popRow ? " pop" : ""));
+      flag.style.fill = FLAG_COLORS[i % FLAG_COLORS.length];
+    } else {
+      flag.setAttribute("class", "flag empty");
+    }
+    svg.appendChild(flag);
+  });
+  popRow = null;
+}
+
+function render() {
+  const items = allItems();
+  const taken = items.filter(i => i.taken).length;
+  $("count").textContent = items.length
+    ? (taken === items.length
+        ? "¡Ya están todos los regalos reservados, gracias!"
+        : `${taken} de ${items.length} regalos ya tienen quien los regale`)
+    : "";
+  drawGarland();
+
+  list.replaceChildren();
+  state.sections.forEach(sec => {
+    if (!sec.items.length) return;
+    const section = document.createElement("section");
+    section.className = "section";
+    const h2 = document.createElement("h2");
+    h2.textContent = sec.title;
+    const ul = document.createElement("ul");
+    ul.className = "items";
+
+    sec.items.forEach(it => {
+      const li = document.createElement("li");
+      li.className = "item" + (it.taken ? " taken" : "");
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = it.name;
+      li.appendChild(name);
+
+      if (it.taken) {
+        const by = document.createElement("span");
+        by.className = "by" + (it.by ? "" : " anon");
+        const small = document.createElement("small");
+        small.textContent = it.by ? "lo regala" : "";
+        const w = document.createElement("span");
+        w.className = "who";
+        w.textContent = it.by || "Reservado";
+        if (it.by) by.appendChild(small);
+        by.appendChild(w);
+        li.appendChild(by);
+      } else {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pick";
+        b.textContent = "Lo regalo yo";
+        b.setAttribute("aria-label", `Regalar ${it.name}`);
+        b.addEventListener("click", () => openSheet(it));
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+
+    section.append(h2, ul);
+    list.appendChild(section);
+  });
+}
+
+function showStatus(text, retry) {
+  list.replaceChildren();
+  const p = document.createElement("p");
+  p.className = "status";
+  p.textContent = text;
+  if (retry) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn ghost";
+    b.textContent = "Volver a cargar";
+    b.addEventListener("click", load);
+    p.append(document.createElement("br"), b);
+  }
+  list.appendChild(p);
+}
+
+async function load() {
+  if (!API_URL) {
+    state = state || structuredClone(DEMO);
+    render();
+    return;
+  }
+  if (!state) showStatus("Cargando la lista…");
+  try {
+    const res = await fetch(API_URL, { cache: "no-store" });
+    const data = await res.json();
+    if (!data.ok) throw new Error();
+    state = data;
+    render();
+  } catch (e) {
+    if (!state) showStatus("No se pudo cargar la lista. Revisá tu conexión y volvé a intentar.", true);
+  }
+}
+
+function openSheet(item) {
+  current = item;
+  $("sheetGift").textContent = item.name;
+  err.textContent = "";
+  try { who.value = localStorage.getItem("babyshower-nombre") || ""; } catch (e) {}
+  confirmBtn.disabled = false;
+  confirmBtn.textContent = "Reservar regalo";
+  sheet.showModal();
+  who.focus();
+}
+
+function closeSheet() { sheet.close(); current = null; }
+
+function flash(text) {
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(flash.t);
+  flash.t = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+async function reserve(e) {
+  e.preventDefault();
+  const name = who.value.replace(/\s+/g, " ").trim();
+  if (!name) { err.textContent = "Escribí tu nombre para reservar el regalo."; who.focus(); return; }
+  try { localStorage.setItem("babyshower-nombre", name); } catch (e) {}
+
+  confirmBtn.disabled = true;
+  confirmBtn.textContent = "Reservando…";
+  err.textContent = "";
+  const item = current;
+
+  try {
+    if (API_URL) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ row: item.row, name })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        if (data.error === "taken") {
+          closeSheet();
+          flash("Alguien lo reservó hace un momento. Elegí otro regalo.");
+          await load();
+          return;
+        }
+        throw new Error();
+      }
+    }
+    item.taken = true;
+    item.by = "";
+    popRow = item.row;
+    closeSheet();
+    render();
+    flash(`¡Gracias, ${name}! Reservaste: ${item.name}.`);
+    if (API_URL) load();
+  } catch (x) {
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = "Reservar regalo";
+    err.textContent = "No se pudo reservar. Revisá tu conexión y volvé a intentar.";
+  }
+}
+
+form.addEventListener("submit", reserve);
+$("cancel").addEventListener("click", closeSheet);
+sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && API_URL) load(); });
+
+load();
+</script>
+</body>
+</html>
